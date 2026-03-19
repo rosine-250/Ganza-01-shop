@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganza 01 Shop | Smart-Fit Rwanda</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+        }
+        .primary-color { color: #27ae60; }
+        .bg-primary { background-color: #27ae60; }
+        .border-primary { border-color: #27ae60; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Custom Modal for Fitting */
+        #fitting-modal { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold primary-color flex items-center">
+                <i class="fas fa-tshirt mr-2"></i> GANZA 01 SHOP
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="hover:text-[#27ae60]">Home</a>
+                <a href="#categories" class="hover:text-[#27ae60]">Categories</a>
+                <a href="#how-it-works" class="hover:text-[#27ae60]">Smart Fit</a>
+                <a href="#contact" class="hover:text-[#27ae60]">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="primary-color"><i class="fas fa-search text-xl"></i></button>
+                <button class="relative">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient h-[80vh] flex items-center text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Quality & Growth</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Revolutionizing the way you shop for clothes in Rwanda.</p>
+            <div class="space-x-4">
+                <a href="#categories" class="bg-primary hover:bg-[#219150] text-white px-8 py-3 rounded-full font-bold transition duration-300">Shop Now</a>
+                <button onclick="toggleModal()" class="bg-transparent border-2 border-white hover:bg-white hover:text-black px-8 py-3 rounded-full font-bold transition duration-300">Digital Fitting</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions / Features -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 text-center">
+                <div class="p-8 bg-white rounded-xl shadow-sm border-b-4 border-primary">
+                    <i class="fas fa-ruler-combined text-4xl primary-color mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Digital Size Guide</h3>
+                    <p class="text-gray-600">Enter your measurements and we find your perfect match instantly.</p>
+                </div>
+                <div class="p-8 bg-white rounded-xl shadow-sm border-b-4 border-primary">
+                    <i class="fas fa-truck text-4xl primary-color mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Mobile Fitting Room</h3>
+                    <p class="text-gray-600">Try your clothes before you pay. We bring the fitting room to you!</p>
+                </div>
+                <div class="p-8 bg-white rounded-xl shadow-sm border-b-4 border-primary">
+                    <i class="fas fa-camera text-4xl primary-color mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">What You See Is What You Get</h3>
+                    <p class="text-gray-600">Professional photography ensuring real product representation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Shop by Category</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Men -->
+                <div class="relative group overflow-hidden rounded-2xl h-80">
+                    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Men Fashion" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <h3 class="text-white text-3xl font-bold">MEN</h3>
+                    </div>
+                </div>
+                <!-- Women -->
+                <div class="relative group overflow-hidden rounded-2xl h-80">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Women Fashion" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <h3 class="text-white text-3xl font-bold">WOMEN</h3>
+                    </div>
+                </div>
+                <!-- Children -->
+                <div class="relative group overflow-hidden rounded-2xl h-80">
+                    <img src="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Children Fashion" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <h3 class="text-white text-3xl font-bold">CHILDREN</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8">Popular Styles (Affordable Prices)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden border">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Yellow Dress" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold">Classic Summer Outfit</h4>
+                        <p class="text-gray-500 text-sm mb-2">Women Wear</p>
+                        <div class="flex justify-between items-center">
+                            <span class="primary-color font-bold text-lg">15,000 RWF</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:scale-110 transition"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden border">
+                    <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Leather Jacket" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold">Urban Street Style</h4>
+                        <p class="text-gray-500 text-sm mb-2">Men Fashion</p>
+                        <div class="flex justify-between items-center">
+                            <span class="primary-color font-bold text-lg">25,000 RWF</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:scale-110 transition"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden border">
+                    <img src="https://images.unsplash.com/photo-1519706332590-c675b75b9ec4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Kids Hoodie" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold">Cozy Kids Hoodie</h4>
+                        <p class="text-gray-500 text-sm mb-2">Children</p>
+                        <div class="flex justify-between items-center">
+                            <span class="primary-color font-bold text-lg">12,500 RWF</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:scale-110 transition"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden border">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Work wear" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold">Smart Office Look</h4>
+                        <p class="text-gray-500 text-sm mb-2">Women / Men</p>
+                        <div class="flex justify-between items-center">
+                            <span class="primary-color font-bold text-lg">35,000 RWF</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:scale-110 transition"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form / Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                <h2 class="text-3xl font-bold text-center mb-8 primary-color">Order Your Perfect Fit</h2>
+                <form onsubmit="handleOrder(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block mb-2 font-medium">Full Name</label>
+                        <input type="text" placeholder="Rosine Uwiteguye" class="w-full px-4 py-3 rounded-lg border focus:border-primary outline-none transition" required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 font-medium">Phone Number</label>
+                        <input type="tel" placeholder="0795063156" class="w-full px-4 py-3 rounded-lg border focus:border-primary outline-none transition" required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 font-medium">Delivery Location</label>
+                        <input type="text" placeholder="Kigali, Rwanda" class="w-full px-4 py-3 rounded-lg border focus:border-primary outline-none transition" required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 font-medium">Select Size</label>
+                        <select class="w-full px-4 py-3 rounded-lg border focus:border-primary outline-none transition">
+                            <option>S - Small</option>
+                            <option>M - Medium</option>
+                            <option>L - Large</option>
+                            <option>XL - Extra Large</option>
+                            <option>Use Digital Guide</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block mb-2 font-medium">Additional Message</label>
+                        <textarea rows="3" placeholder="Tell us if you want the mobile fitting room..." class="w-full px-4 py-3 rounded-lg border focus:border-primary outline-none transition"></textarea>
+                    </div>
+                    <div class="md:col-span-2 text-center">
+                        <button type="submit" class="bg-primary text-white px-12 py-4 rounded-full font-bold text-lg hover:bg-[#219150] shadow-md transition w-full md:w-auto">Place Order via WhatsApp</button>
+                        <p class="mt-4 text-sm text-gray-500"><i class="fas fa-lock mr-2"></i> Pay securely on delivery or via MoMo</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#333333] text-white py-12">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-10">
+            <div>
+                <h3 class="text-xl font-bold mb-4 primary-color">GANZA 01 SHOP</h3>
+                <p class="text-gray-400">Leading online fashion brand in Rwanda. We bring style and comfort to your doorstep.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Quick Links</h4>
+                <ul class="text-gray-400 space-y-2">
+                    <li><a href="#" class="hover:text-white">New Arrivals</a></li>
+                    <li><a href="#" class="hover:text-white">Men's Collection</a></li>
+                    <li><a href="#" class="hover:text-white">Women's Collection</a></li>
+                    <li><a href="#" class="hover:text-white">Kids Corner</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Support</h4>
+                <ul class="text-gray-400 space-y-2">
+                    <li><a href="#" class="hover:text-white">Size Guide</a></li>
+                    <li><a href="#" class="hover:text-white">Delivery Terms</a></li>
+                    <li><a href="#" class="hover:text-white">Mobile Fitting Room</a></li>
+                    <li><a href="#" class="hover:text-white">FAQs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Connect With Us</h4>
+                <div class="flex space-x-4 mb-4">
+                    <a href="https://instagram.com/rosin-e26" class="text-2xl hover:text-[#27ae60]"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-2xl hover:text-[#27ae60]"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/250795063156" class="text-2xl hover:text-[#27ae60]"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p class="text-sm text-gray-400">u.rosine250@gmail.com</p>
+                <p class="text-sm text-gray-400">0795063156</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-500 text-sm">
+            &copy; 2024 Ganza 01 Shop. Created by Rosine UWITEGUYE. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Digital Fitting Modal -->
+    <div id="fitting-modal" class="fixed inset-0 z-[100] bg-black bg-opacity-70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-8 relative">
+            <button onclick="toggleModal()" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-black">&times;</button>
+            <h2 class="text-2xl font-bold mb-4 text-center primary-color">Digital Fitting System</h2>
+            <p class="text-gray-600 text-center mb-6">Enter your body measurements to find the perfect fit at Ganza 01 Shop.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block mb-1 text-sm font-semibold">Height (cm)</label>
+                    <input type="number" placeholder="170" class="w-full border p-3 rounded-lg focus:border-primary outline-none">
+                </div>
+                <div>
+                    <label class="block mb-1 text-sm font-semibold">Weight (kg)</label>
+                    <input type="number" placeholder="65" class="w-full border p-3 rounded-lg focus:border-primary outline-none">
+                </div>
+                <div>
+                    <label class="block mb-1 text-sm font-semibold">Shoulder Width (cm)</label>
+                    <input type="number" placeholder="42" class="w-full border p-3 rounded-lg focus:border-primary outline-none">
+                </div>
+                <button onclick="alert('Analysis Complete! Your Recommended Size: MEDIUM')" class="w-full bg-primary text-white py-3 rounded-lg font-bold shadow-md hover:bg-[#219150]">Analyze My Size</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal() {
+            const modal = document.getElementById('fitting-modal');
+            if(modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+            }
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            // In a real scenario, this would redirect to WhatsApp with a prefilled message
+            const phone = "250795063156";
+            const message = "Hello Ganza 01 Shop! I would like to place an order. Please contact me for details.";
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            
+            alert("Redirecting to WhatsApp to complete your order...");
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
